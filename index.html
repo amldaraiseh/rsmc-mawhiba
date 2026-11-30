@@ -164,7 +164,7 @@ function evRow(it,e){return `<li><a href="${it.pdf}#page=${e.page}" target="_bla
 function itemCard(it){return `<article class="item" id="i${it.id}"><div class="item-h"><span class="badge">${it.id}</span><div><h3>${esc(P(it))}</h3><div class="alt">${esc(S(it))}</div></div>${it.pdf?`<a class="btn open-all" href="${it.pdf}" target="_blank" rel="noopener">${t('openAll')}</a>`:''}</div>${it.evidence.length?`<ul class="ev">${it.evidence.map(e=>evRow(it,e)).join('')}</ul>`:`<div class="empty">${t('none')}</div>`}</article>`}
 function home(){app.innerHTML=visitCta()+`<div class="sect-h"><h2>${t('standards')}</h2><small>${t('standardsAlt')}</small></div><div class="grid">${D.map((s,k)=>`<a class="card" href="#s${s.n}" style="--c:${COLORS[k]}"><span class="num">${String(s.n).padStart(2,'0')}</span><h3>${esc(P(s))}</h3><div class="alt">${esc(S(s))}</div><div class="meta"><span class="pill">${s.items.length} ${t('nItems')}</span><span class="pill">${s.items.reduce((a,i)=>a+i.evidence.length,0)} ${t('nEv')}</span></div></a>`).join('')}</div>`}
 function std(n,focus){const s=D.find(x=>x.n==n);if(!s)return home();const k=n-1;const prevA=LANG==='ar'?'→ ':'← ',nextA=LANG==='ar'?' ←':' →';
-app.innerHTML=`<div class="crumb"><a href="#">${t('home')}</a><span>›</span><span>${t('stdN')(n)}</span></div>
+app.innerHTML=backBtn()+`
 <div class="std-head"><span class="big">${String(n).padStart(2,'0')}</span><div><div style="opacity:.8;font-weight:700">${t('stdN')(n)}</div><h2>${esc(P(s))}</h2><div class="alt">${esc(S(s))}</div></div></div>
 <div class="layout"><nav class="side">${s.items.map(it=>`<a data-i="${it.id}" href="#s${n}/${it.id}"><b>${it.id}</b><span>${esc(P(it))}</span></a>`).join('')}</nav>
 <div>${s.items.map(itemCard).join('')}
@@ -203,11 +203,12 @@ const norm=x=>(x||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه'
 function search(q){const nq=norm(q.trim());if(!nq){route();return}
 const terms=nq.split(/\s+/);const res=[];
 D.forEach(s=>s.items.forEach(it=>{const hay=norm(it.ar+' '+it.en+' '+it.id+' '+it.evidence.map(e=>e.ar+' '+e.en).join(' '));if(terms.every(w=>hay.includes(w))){const evs=it.evidence.filter(e=>terms.every(w=>norm(e.ar+' '+e.en+' '+it.ar+' '+it.en).includes(w)));res.push([s,it,evs.length?evs:it.evidence])}}));
-app.innerHTML=`<div class="sect-h"><h2>${t('results')}</h2><small>${t('resN')(res.length)}</small></div>${res.length?'':`<p class="res-h">${t('noRes')}</p>`}${res.map(([s,it,evs])=>`<div class="crumb"><a href="#s${s.n}">${t('stdN')(s.n)} · ${esc(P(s))}</a></div>${itemCard({...it,evidence:evs})}`).join('')}`}
+app.innerHTML=backBtn()+`<div class="sect-h"><h2>${t('results')}</h2><small>${t('resN')(res.length)}</small></div>${res.length?'':`<p class="res-h">${t('noRes')}</p>`}${res.map(([s,it,evs])=>`<div class="crumb"><a href="#s${s.n}">${t('stdN')(s.n)} · ${esc(P(s))}</a></div>${itemCard({...it,evidence:evs})}`).join('')}`}
 function route(){const h=decodeURIComponent(location.hash.slice(1));const m=h.match(/^s(\d)(?:\/([\d.]+))?$/);if(m)std(+m[1],m[2]);else if(h==='visit')visit();else home()}
 function render(){chrome();const q=$('#q').value;q?search(q):route()}
 $('#lang').addEventListener('click',()=>{LANG=LANG==='ar'?'en':'ar';try{localStorage.setItem('lang',LANG)}catch(e){};const u=new URL(location.href);u.searchParams.set('lang',LANG);history.replaceState(null,'',u);render()});
 let tmr;$('#q').addEventListener('input',e=>{clearTimeout(tmr);tmr=setTimeout(()=>search(e.target.value),160)});
+app.addEventListener('click',e=>{const a=e.target.closest('.backbtn');if(!a)return;e.preventDefault();$('#q').value='';if(location.hash){location.hash=''}else{home();window.scrollTo({top:0})}});
 addEventListener('hashchange',()=>{$('#q').value='';route()});render();
 </script>
 </body></html>
