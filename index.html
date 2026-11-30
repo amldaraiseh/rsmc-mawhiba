@@ -115,6 +115,18 @@ html[dir=ltr] .std-head:after{left:auto;right:30px}
 @media(max-width:820px){.vgrid{grid-template-columns:1fr}.visit-cta{flex-wrap:wrap}.visit-cta .go{margin-inline-start:0}}
 @media print{.band,.hero,footer,.visit-cta,.crumb{display:none}.vcard{break-inside:avoid}}
 .backbtn{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--teal);color:var(--teal);text-decoration:none;border-radius:999px;padding:8px 16px 8px 14px;font-weight:800;font-size:15px;margin:0 0 14px;transition:.15s}.backbtn:hover{background:var(--teal);color:#fff}.backbtn svg{flex:none}[dir=rtl] .backbtn svg{transform:scaleX(-1)}
+.vpick{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:0 0 18px}
+.vopt{display:flex;align-items:center;gap:14px;width:100%;text-align:start;font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;cursor:pointer;transition:.15s;color:var(--ink)}
+.vopt:hover{border-color:var(--green);box-shadow:0 10px 24px rgba(10,67,71,.08)}
+.vopt.open{border-color:var(--teal);background:var(--deep);color:#fff}
+.vopt .ico{flex:none;width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:var(--mint);color:var(--teal)}
+.vopt.open .ico{background:var(--green);color:#fff}
+.vopt h3{margin:0;font-size:19px;font-weight:800}.vopt p{margin:2px 0 0;font-size:14px;opacity:.8}
+.vopt .chev{margin-inline-start:auto;transition:.2s;flex:none}.vopt.open .chev{transform:rotate(180deg)}
+.vpanel{display:none;margin:0 0 22px}.vpanel.open{display:block;animation:vfade .2s ease}
+@keyframes vfade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(max-width:820px){.vpick{grid-template-columns:1fr}}
+@media print{.vpanel{display:block!important}.vpick{display:none}}
 </style>
 </head>
 <body>
@@ -184,7 +196,9 @@ return `<div class="vcard" style="--c:${sj.c}"><div class="info"><div class="tim
 function visit(){app.innerHTML=backBtn()+`
 <div class="std-head"><span class="big">1</span><div><div style="opacity:.8;font-weight:700">${v('lead')}</div><h2>${v('title')}</h2><div class="alt">${LANG==='ar'?VISIT.dateAr:VISIT.dateEn} · <span dir="ltr">${VISIT.timeEn}</span> ${LANG==='ar'?'صباحاً':'am'}</div></div></div>
 <p class="vnote">${v('note')}</p>
-${VISIT.groups.map(g=>`<section class="vgroup"><div class="vgroup-h"><h2>${LANG==='ar'?g.ar:g.en}</h2><span class="mode ${g.online?'on':''}">${g.online?v('on'):v('off')}</span></div><div class="vgrid">${g.rows.map(r=>vCard(r,g.online)).join('')}</div></section>`).join('')}`;window.scrollTo({top:0})}
+<div class="vpick">${VISIT.groups.map((g,k)=>`<button type="button" class="vopt" data-g="${k}" aria-expanded="false"><span class="ico">${g.online?'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>':'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>'}</span><span><h3>${g.online?v('on'):v('off')}</h3><p>${LANG==='ar'?g.ar:g.en} · ${g.rows.length} ${LANG==='ar'?'حصص':'lessons'}</p></span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>`).join('')}</div>
+${VISIT.groups.map((g,k)=>`<section class="vpanel" id="vp${k}"><div class="vgroup-h"><h2>${LANG==='ar'?g.ar:g.en}</h2><span class="mode ${g.online?'on':''}">${g.online?v('on'):v('off')}</span></div><div class="vgrid">${g.rows.map(r=>vCard(r,g.online)).join('')}</div></section>`).join('')}`;
+document.querySelectorAll('.vopt').forEach(btn=>btn.addEventListener('click',()=>{const k=btn.dataset.g,was=btn.classList.contains('open');document.querySelectorAll('.vopt').forEach(x=>{x.classList.remove('open');x.setAttribute('aria-expanded','false')});document.querySelectorAll('.vpanel').forEach(x=>x.classList.remove('open'));if(!was){btn.classList.add('open');btn.setAttribute('aria-expanded','true');const p=document.getElementById('vp'+k);p.classList.add('open');p.scrollIntoView({behavior:'smooth',block:'nearest'})}}));window.scrollTo({top:0})}
 const norm=x=>(x||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ً-ْـ]/g,'');
 function search(q){const nq=norm(q.trim());if(!nq){route();return}
 const terms=nq.split(/\s+/);const res=[];
