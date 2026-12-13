@@ -207,7 +207,7 @@ const V={ar:{nav:'جدول زيارة الحصص',title:'جدول زيارة ا�
 en:{nav:'Lesson visit schedule',title:'Class observation schedule',lead:'Evaluation team visit · Girls’ School',note:'Primary lessons online via Teams in Period 2 (8:15); Intermediate lessons in person in Period 3 (9:35).',on:'Online',off:'In person',cls:'Class',tch:'Teacher',sch:'Scheduled lesson',join:'Join the lesson',soon:'Attendance link coming soon',scan:'Scan to join',room:'In person, in class',open:'View schedule',am:'am'}};
 const v=k=>V[LANG][k];
 function qrSvg(u){try{const q=qrcode(0,'M');q.addData(u);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return ''}}
-function visitCta(){return `<a class="visit-cta" href="#visit"><span class="cal">14<small>${LANG==='ar'?'ديسمبر':'DEC'}</small></span><div><h3>${v('title')}</h3><p>${LANG==='ar'?VISIT.dateAr:VISIT.dateEn}</p><span class="live" data-live hidden></span></div><span class="go">${v('open')}</span></a>`}
+function visitCta(){return `<a class="visit-cta" href="#visit"><span class="cal">14<small>${LANG==='ar'?'ديسمبر':'DEC'}</small></span><div><h3>${v('title')}</h3><span class="live" data-live hidden></span></div><span class="go">${v('open')}</span></a>`}
 function vCard(r,online){const sj=SUBJ[r.s];const side=online?(r.link?`<div class="qr"><div>${qrSvg(r.link)}</div><small>${v('scan')}</small></div>`:''):`<div class="room"><span><b dir="ltr">${r.rm||r.c}</b>${v('room')}</span></div>`;
 return `<div class="vcard" style="--c:${sj.c}"><div class="info">${r.t?`<div class="time"><bdi dir="ltr">${r.t}</bdi> <small>${v('am')}</small></div>`:''}<div class="subj">${LANG==='ar'?sj.ar:sj.en}</div><div class="row">${v('cls')}: <b dir="ltr">${r.c}</b> · ${v('tch')}: <b dir="ltr">${r.tch}</b></div>${r.p?`<div class="row">${v('sch')}: <b><bdi dir="ltr">${r.p}${r.pt?' · '+r.pt+' am':''}</bdi></b></div>`:''}${online?(r.link?`<a class="join" href="${r.link}" target="_blank" rel="noopener">${v('join')}</a>`:`<span class="soon">${v('soon')}</span>`):''}</div>${side}</div>`}
 function visit(){app.innerHTML=backBtn()+`
@@ -228,11 +228,12 @@ let tmr;$('#q').addEventListener('input',e=>{clearTimeout(tmr);tmr=setTimeout(()
 app.addEventListener('click',e=>{const a=e.target.closest('.backbtn');if(!a)return;e.preventDefault();$('#q').value='';if(location.hash){location.hash=''}else{home();window.scrollTo({top:0})}});
 addEventListener('hashchange',()=>{$('#q').value='';route()});render();
 
-const LIVE={p2:Date.parse('2026-12-14T08:15:00+03:00'),p3:Date.parse('2026-12-14T09:35:00+03:00')};
+const LIVE={v:Date.parse('2026-12-14T07:00:00+03:00'),p2:Date.parse('2026-12-14T08:15:00+03:00'),p3:Date.parse('2026-12-14T09:35:00+03:00')};
 function liveTick(){const t=Date.now(),ar=LANG==='ar';
 const f=ms=>{let s=Math.max(0,Math.floor(ms/1000));const d=Math.floor(s/86400);s%=86400;const hh=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=s%60;const z=n=>String(n).padStart(2,'0');return ar?(d?d+'ي ':'')+(hh?hh+'س ':'')+z(mm)+'د '+z(ss)+'ث':(d?d+'d ':'')+(hh?hh+'h ':'')+z(mm)+'m '+z(ss)+'s'};
 let txt=null;
-if(t<LIVE.p2)txt=(ar?'تبدأ الحصة الثانية بعد ':'Period 2 starts in ')+'<bdi>'+f(LIVE.p2-t)+'</bdi>';
+if(t<LIVE.v)txt=(ar?'تبدأ الزيارة بعد ':'The visit starts in ')+'<bdi>'+f(LIVE.v-t)+'</bdi>';
+else if(t<LIVE.p2)txt=(ar?'تبدأ الحصة الثانية بعد ':'Period 2 starts in ')+'<bdi>'+f(LIVE.p2-t)+'</bdi>';
 else if(t<LIVE.p3)txt=(ar?'تبدأ الحصة الثالثة بعد ':'Period 3 starts in ')+'<bdi>'+f(LIVE.p3-t)+'</bdi>';
 document.querySelectorAll('[data-live]').forEach(el=>{if(!txt){el.hidden=true;return}el.hidden=false;el.className='live';el.innerHTML='<span class="dot"></span><span>'+txt+'</span>'})}
 setInterval(liveTick,1000);setTimeout(liveTick,50);
