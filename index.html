@@ -232,8 +232,7 @@ const LIVE={v:Date.parse('2026-12-14T07:00:00+03:00'),p2:Date.parse('2026-12-14T
 function liveTick(){const t=Date.now(),ar=LANG==='ar';
 const f=ms=>{let s=Math.max(0,Math.floor(ms/1000));const d=Math.floor(s/86400);s%=86400;const hh=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=s%60;const z=n=>String(n).padStart(2,'0');return ar?(d?d+'ي ':'')+(hh?hh+'س ':'')+z(mm)+'د '+z(ss)+'ث':(d?d+'d ':'')+(hh?hh+'h ':'')+z(mm)+'m '+z(ss)+'s'};
 let txt=null;
-if(t<LIVE.v)txt=(ar?'تبدأ الزيارة بعد ':'The visit starts in ')+'<bdi>'+f(LIVE.v-t)+'</bdi>';
-else if(t<LIVE.p2)txt=(ar?'تبدأ الحصة الثانية بعد ':'Period 2 starts in ')+'<bdi>'+f(LIVE.p2-t)+'</bdi>';
+if(t<LIVE.p2)txt=(ar?'تبدأ الحصة الثانية بعد ':'Period 2 starts in ')+'<bdi>'+f(LIVE.p2-t)+'</bdi>';
 else if(t<LIVE.p3)txt=(ar?'تبدأ الحصة الثالثة بعد ':'Period 3 starts in ')+'<bdi>'+f(LIVE.p3-t)+'</bdi>';
 document.querySelectorAll('[data-live]').forEach(el=>{if(!txt){el.hidden=true;return}el.hidden=false;el.className='live';el.innerHTML='<span class="dot"></span><span>'+txt+'</span>'})}
 setInterval(liveTick,1000);setTimeout(liveTick,50);
