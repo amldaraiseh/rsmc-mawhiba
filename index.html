@@ -183,7 +183,7 @@ if(focus){const el=document.getElementById('i'+focus);if(el){el.scrollIntoView({
 
 const backBtn=()=>`<a class="backbtn" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>${LANG==='ar'?'العودة إلى الرئيسية':'Back to home'}</a>`;
 /* ===== Visit schedule (class observations) — add the online links in "link" ===== */
-const VISIT={dateAr:'الأحد 13 ديسمبر 2026',dateEn:'Sunday, 13 December 2026',timeAr:'8:15',timeEn:'8:15',
+const VISIT={dateAr:'الاثنين 14 ديسمبر 2026',dateEn:'Monday, 14 December 2026',timeAr:'8:15',timeEn:'8:15',
 groups:[
  {ar:'المرحلة الابتدائية',en:'Primary',online:true,rows:[
   {t:'',s:'eng',c:'3A',tch:'Ms. Habiba',p:'P2',pt:'8:15',link:'https://teams.microsoft.com/meet/3148734036893069?p=zreIpEADktzQ7efq3Y'},
@@ -201,7 +201,7 @@ const V={ar:{nav:'جدول زيارة الحصص',title:'جدول زيارة ا�
 en:{nav:'Lesson visit schedule',title:'Class observation schedule',lead:'Evaluation team visit · Girls’ School',note:'Primary lessons online via Teams in Period 2 (8:15); Intermediate lessons in person in Period 3 (9:35).',on:'Online',off:'In person',cls:'Class',tch:'Teacher',sch:'Scheduled lesson',join:'Join the lesson',soon:'Attendance link coming soon',scan:'Scan to join',room:'In person, in class',open:'View schedule',am:'am'}};
 const v=k=>V[LANG][k];
 function qrSvg(u){try{const q=qrcode(0,'M');q.addData(u);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return ''}}
-function visitCta(){return `<a class="visit-cta" href="#visit"><span class="cal">13<small>${LANG==='ar'?'ديسمبر':'DEC'}</small></span><div><h3>${v('title')}</h3><p>${LANG==='ar'?VISIT.dateAr:VISIT.dateEn}${VISIT.timeEn?` · <bdi dir="ltr">${VISIT.timeEn}</bdi> am`:''}</p></div><span class="go">${v('open')}</span></a>`}
+function visitCta(){return `<a class="visit-cta" href="#visit"><span class="cal">14<small>${LANG==='ar'?'ديسمبر':'DEC'}</small></span><div><h3>${v('title')}</h3><p>${LANG==='ar'?VISIT.dateAr:VISIT.dateEn}${VISIT.timeEn?` · <bdi dir="ltr">${VISIT.timeEn}</bdi> am`:''}</p></div><span class="go">${v('open')}</span></a>`}
 function vCard(r,online){const sj=SUBJ[r.s];const side=online?(r.link?`<div class="qr"><div>${qrSvg(r.link)}</div><small>${v('scan')}</small></div>`:''):`<div class="room"><span><b dir="ltr">${r.rm||r.c}</b>${v('room')}</span></div>`;
 return `<div class="vcard" style="--c:${sj.c}"><div class="info">${r.t?`<div class="time"><bdi dir="ltr">${r.t}</bdi> <small>${v('am')}</small></div>`:''}<div class="subj">${LANG==='ar'?sj.ar:sj.en}</div><div class="row">${v('cls')}: <b dir="ltr">${r.c}</b> · ${v('tch')}: <b dir="ltr">${r.tch}</b></div>${r.p?`<div class="row">${v('sch')}: <b><bdi dir="ltr">${r.p}${r.pt?' · '+r.pt+' am':''}</bdi></b></div>`:''}${online?(r.link?`<a class="join" href="${r.link}" target="_blank" rel="noopener">${v('join')}</a>`:`<span class="soon">${v('soon')}</span>`):''}</div>${side}</div>`}
 function visit(){app.innerHTML=backBtn()+`
