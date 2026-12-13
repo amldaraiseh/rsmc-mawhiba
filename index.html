@@ -186,19 +186,19 @@ const backBtn=()=>`<a class="backbtn" href="#"><svg width="18" height="18" viewB
 const VISIT={dateAr:'الأحد 13 ديسمبر 2026',dateEn:'Sunday, 13 December 2026',timeAr:'',timeEn:'',
 groups:[
  {ar:'المرحلة الابتدائية',en:'Primary',online:true,rows:[
-  {t:'',s:'eng',c:'3A',tch:'Ms. Habiba',p:'',pt:'',link:'https://teams.microsoft.com/meet/3148734036893069?p=zreIpEADktzQ7efq3Y'},
-  {t:'',s:'math',c:'5B',tch:'Ms. Sidiqa',p:'',pt:'',link:'https://teams.microsoft.com/meet/338520364328349?p=2VaNYBli7iTw7oVyLv'},
-  {t:'',s:'sci',c:'6A',tch:'Ms. Alaa',p:'',pt:'',link:'https://teams.microsoft.com/meet/374676129863702?p=KDCSBBVeFgDMBtUxGV'},
-  {t:'',s:'ara',c:'6B',tch:'Ms. Mashael',p:'',pt:'',link:'https://teams.microsoft.com/meet/347096066603668?p=tQzgBYKT9xj5LYnaxF'}]},
+  {t:'',s:'eng',c:'3A',tch:'Ms. Habiba',p:'P2',pt:'8:15',link:'https://teams.microsoft.com/meet/3148734036893069?p=zreIpEADktzQ7efq3Y'},
+  {t:'',s:'math',c:'5B',tch:'Ms. Sidiqa',p:'P2',pt:'8:15',link:'https://teams.microsoft.com/meet/338520364328349?p=2VaNYBli7iTw7oVyLv'},
+  {t:'',s:'sci',c:'6A',tch:'Ms. Alaa',p:'P2',pt:'8:15',link:'https://teams.microsoft.com/meet/374676129863702?p=KDCSBBVeFgDMBtUxGV'},
+  {t:'',s:'ara',c:'6B',tch:'Ms. Mashael',p:'P2',pt:'8:15',link:'https://teams.microsoft.com/meet/347096066603668?p=tQzgBYKT9xj5LYnaxF'}]},
  {ar:'المرحلة المتوسطة',en:'Intermediate',online:false,rows:[
-  {t:'',s:'chem',c:'9B',tch:'Ms. Hina',p:'P3',pt:'',rm:'Chemistry Lab'},
-  {t:'',s:'ara',c:'8B',tch:'Ms. Ahlam',p:'P3',pt:'',rm:'MS.305'},
-  {t:'',s:'eng',c:'7B',tch:'Ms. Ayesha',p:'P3',pt:'',rm:'MS.309'},
-  {t:'',s:'math',c:'9A',tch:'Ms. Tasneem',p:'P3',pt:'',rm:'MS.314'},
-  {t:'',s:'math',c:'8A',tch:'Ms. Mariem',p:'P3',pt:'',rm:'MS.313'}]}]};
+  {t:'',s:'chem',c:'9B',tch:'Ms. Hina',p:'P3',pt:'9:35',rm:'Chemistry Lab'},
+  {t:'',s:'ara',c:'8B',tch:'Ms. Ahlam',p:'P3',pt:'9:35',rm:'MS.305'},
+  {t:'',s:'eng',c:'7B',tch:'Ms. Ayesha',p:'P3',pt:'9:35',rm:'MS.309'},
+  {t:'',s:'math',c:'9A',tch:'Ms. Tasneem',p:'P3',pt:'9:35',rm:'MS.314'},
+  {t:'',s:'math',c:'8A',tch:'Ms. Mariem',p:'P3',pt:'9:35',rm:'MS.313'}]}]};
 const SUBJ={sci:{ar:'العلوم',en:'Science',c:'#47ba79'},eng:{ar:'اللغة الإنجليزية',en:'English',c:'#4dc3e8'},math:{ar:'الرياضيات',en:'Mathematics',c:'#ef7d55'},ara:{ar:'اللغة العربية',en:'Arabic',c:'#7a4fa3'},chem:{ar:'العلوم (الكيمياء)',en:'Science (Chemistry)',c:'#47ba79'}};
-const V={ar:{nav:'جدول زيارة الحصص',title:'جدول زيارة الحصص الصفية',lead:'زيارة فريق التقييم · مدرسة البنات',note:'حصص المرحلة الابتدائية عن بُعد عبر Teams، وحصص المرحلة المتوسطة حضورياً في الحصة الثالثة.',on:'عن بُعد',off:'حضوري',cls:'الصف',tch:'المعلمة',sch:'الحصة المجدولة',join:'الدخول إلى الحصة',soon:'رابط الحضور يُضاف قريباً',scan:'امسح للدخول',room:'حضورياً في الصف',open:'عرض الجدول',am:'ص'},
-en:{nav:'Lesson visit schedule',title:'Class observation schedule',lead:'Evaluation team visit · Girls’ School',note:'Primary lessons online via Teams; Intermediate lessons in person, Period 3.',on:'Online',off:'In person',cls:'Class',tch:'Teacher',sch:'Scheduled lesson',join:'Join the lesson',soon:'Attendance link coming soon',scan:'Scan to join',room:'In person, in class',open:'View schedule',am:'am'}};
+const V={ar:{nav:'جدول زيارة الحصص',title:'جدول زيارة الحصص الصفية',lead:'زيارة فريق التقييم · مدرسة البنات',note:'حصص المرحلة الابتدائية عن بُعد عبر Teams في الحصة الثانية (8:15)، وحصص المرحلة المتوسطة حضورياً في الحصة الثالثة (9:35).',on:'عن بُعد',off:'حضوري',cls:'الصف',tch:'المعلمة',sch:'الحصة المجدولة',join:'الدخول إلى الحصة',soon:'رابط الحضور يُضاف قريباً',scan:'امسح للدخول',room:'حضورياً في الصف',open:'عرض الجدول',am:'ص'},
+en:{nav:'Lesson visit schedule',title:'Class observation schedule',lead:'Evaluation team visit · Girls’ School',note:'Primary lessons online via Teams in Period 2 (8:15); Intermediate lessons in person in Period 3 (9:35).',on:'Online',off:'In person',cls:'Class',tch:'Teacher',sch:'Scheduled lesson',join:'Join the lesson',soon:'Attendance link coming soon',scan:'Scan to join',room:'In person, in class',open:'View schedule',am:'am'}};
 const v=k=>V[LANG][k];
 function qrSvg(u){try{const q=qrcode(0,'M');q.addData(u);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return ''}}
 function visitCta(){return `<a class="visit-cta" href="#visit"><span class="cal">13<small>${LANG==='ar'?'ديسمبر':'DEC'}</small></span><div><h3>${v('title')}</h3><p>${LANG==='ar'?VISIT.dateAr:VISIT.dateEn}${VISIT.timeEn?` · <bdi dir="ltr">${VISIT.timeEn}</bdi> ${LANG==='ar'?'صباحاً':'am'}`:''}</p></div><span class="go">${v('open')}</span></a>`}
