@@ -85,6 +85,10 @@ html[dir=ltr] .std-head:after{left:auto;right:30px}
 @media (max-width:640px){.wrap{padding:0 16px}.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.std-head{padding:18px}.std-head .big{font-size:46px}.item{padding:16px}.item-h{flex-wrap:wrap}.open-all{margin:0}}
 
 .visit-cta{display:flex;align-items:center;gap:16px;background:var(--deep);color:#fff;border-radius:18px;padding:18px 22px;text-decoration:none;margin:0 0 22px;position:relative;overflow:hidden}
+.live{display:inline-flex;align-items:center;gap:7px;margin-top:8px;background:rgba(255,255,255,.13);border-radius:999px;padding:4px 12px;font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}
+.live .dot{width:8px;height:8px;border-radius:50%;background:#FFD66E}
+.live.on .dot{background:#5BE08A;animation:lp 1.2s infinite}.live.done .dot{background:#A6E3BE}
+@keyframes lp{0%{box-shadow:0 0 0 0 rgba(91,224,138,.7)}100%{box-shadow:0 0 0 9px rgba(91,224,138,0)}}
 .visit-cta:hover{box-shadow:0 12px 28px rgba(10,67,71,.18)}
 .visit-cta .cal{flex:none;width:52px;height:52px;border-radius:14px;background:var(--green);display:grid;place-items:center;font-weight:800;font-size:20px;line-height:1}
 .visit-cta .cal small{display:block;font-size:11px;font-weight:700}
@@ -201,11 +205,11 @@ const V={ar:{nav:'جدول زيارة الحصص',title:'جدول زيارة ا�
 en:{nav:'Lesson visit schedule',title:'Class observation schedule',lead:'Evaluation team visit · Girls’ School',note:'Primary lessons online via Teams in Period 2 (8:15); Intermediate lessons in person in Period 3 (9:35).',on:'Online',off:'In person',cls:'Class',tch:'Teacher',sch:'Scheduled lesson',join:'Join the lesson',soon:'Attendance link coming soon',scan:'Scan to join',room:'In person, in class',open:'View schedule',am:'am'}};
 const v=k=>V[LANG][k];
 function qrSvg(u){try{const q=qrcode(0,'M');q.addData(u);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return ''}}
-function visitCta(){return `<a class="visit-cta" href="#visit"><span class="cal">14<small>${LANG==='ar'?'ديسمبر':'DEC'}</small></span><div><h3>${v('title')}</h3><p>${LANG==='ar'?VISIT.dateAr:VISIT.dateEn}${VISIT.timeEn?` · <bdi dir="ltr">${VISIT.timeEn}</bdi> am`:''}</p></div><span class="go">${v('open')}</span></a>`}
+function visitCta(){return `<a class="visit-cta" href="#visit"><span class="cal">14<small>${LANG==='ar'?'ديسمبر':'DEC'}</small></span><div><h3>${v('title')}</h3><p>${LANG==='ar'?VISIT.dateAr:VISIT.dateEn}${VISIT.timeEn?` · <bdi dir="ltr">${VISIT.timeEn}</bdi> am`:''}</p><span class="live" data-live></span></div><span class="go">${v('open')}</span></a>`}
 function vCard(r,online){const sj=SUBJ[r.s];const side=online?(r.link?`<div class="qr"><div>${qrSvg(r.link)}</div><small>${v('scan')}</small></div>`:''):`<div class="room"><span><b dir="ltr">${r.rm||r.c}</b>${v('room')}</span></div>`;
 return `<div class="vcard" style="--c:${sj.c}"><div class="info">${r.t?`<div class="time"><bdi dir="ltr">${r.t}</bdi> <small>${v('am')}</small></div>`:''}<div class="subj">${LANG==='ar'?sj.ar:sj.en}</div><div class="row">${v('cls')}: <b dir="ltr">${r.c}</b> · ${v('tch')}: <b dir="ltr">${r.tch}</b></div>${r.p?`<div class="row">${v('sch')}: <b><bdi dir="ltr">${r.p}${r.pt?' · '+r.pt+' am':''}</bdi></b></div>`:''}${online?(r.link?`<a class="join" href="${r.link}" target="_blank" rel="noopener">${v('join')}</a>`:`<span class="soon">${v('soon')}</span>`):''}</div>${side}</div>`}
 function visit(){app.innerHTML=backBtn()+`
-<div class="std-head"><div><div style="opacity:.8;font-weight:700">${v('lead')}</div><h2>${v('title')}</h2><div class="alt">${LANG==='ar'?VISIT.dateAr:VISIT.dateEn}${VISIT.timeEn?` · <bdi dir="ltr">${VISIT.timeEn}</bdi> am`:''}</div></div></div>
+<div class="std-head"><div><div style="opacity:.8;font-weight:700">${v('lead')}</div><h2>${v('title')}</h2><div class="alt">${LANG==='ar'?VISIT.dateAr:VISIT.dateEn}${VISIT.timeEn?` · <bdi dir="ltr">${VISIT.timeEn}</bdi> am`:''}</div><span class="live" data-live></span></div></div>
 <p class="vnote">${v('note')}</p>
 <div class="vpick">${VISIT.groups.map((g,k)=>`<button type="button" class="vopt" data-g="${k}" aria-expanded="false"><span class="ico">${g.online?'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>':'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>'}</span><span><h3>${g.online?v('on'):v('off')}</h3><p>${LANG==='ar'?g.ar:g.en} · ${g.rows.length} ${LANG==='ar'?'حصص':'lessons'}${g.rows[0]&&g.rows[0].pt?` · <b><bdi dir="ltr">${g.rows[0].pt}</bdi> am</b>`:''}</p></span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>`).join('')}</div>
 ${VISIT.groups.map((g,k)=>`<section class="vpanel" id="vp${k}"><div class="vgroup-h"><h2>${LANG==='ar'?g.ar:g.en}</h2><span class="mode ${g.online?'on':''}">${g.online?v('on'):v('off')}</span></div><div class="vgrid">${g.rows.map(r=>vCard(r,g.online)).join('')}</div></section>`).join('')}`;
@@ -221,5 +225,15 @@ $('#lang').addEventListener('click',()=>{LANG=LANG==='ar'?'en':'ar';try{localSto
 let tmr;$('#q').addEventListener('input',e=>{clearTimeout(tmr);tmr=setTimeout(()=>search(e.target.value),160)});
 app.addEventListener('click',e=>{const a=e.target.closest('.backbtn');if(!a)return;e.preventDefault();$('#q').value='';if(location.hash){location.hash=''}else{home();window.scrollTo({top:0})}});
 addEventListener('hashchange',()=>{$('#q').value='';route()});render();
+
+const LIVE={start:Date.parse('2026-12-14T08:15:00+03:00'),p3:Date.parse('2026-12-14T09:35:00+03:00'),end:Date.parse('2026-12-14T10:55:00+03:00')};
+function liveTick(){const now=Date.now(),ar=LANG==='ar';const f=ms=>{let s=Math.max(0,Math.floor(ms/1000));const d=Math.floor(s/86400);s%=86400;const hh=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=s%60;const z=n=>String(n).padStart(2,'0');return ar?(d?d+'ي ':'')+hh+'س '+z(mm)+'د '+z(ss)+'ث':(d?d+'d ':'')+hh+'h '+z(mm)+'m '+z(ss)+'s'};
+let cls='',txt;
+if(now<LIVE.start){txt=(ar?'تبدأ الزيارة بعد ':'Starts in ')+'<bdi>'+f(LIVE.start-now)+'</bdi>'}
+else if(now<LIVE.p3){cls='on';txt=(ar?'مباشر الآن · الحصة الثانية – الابتدائية (عن بُعد) · الحصة الثالثة بعد ':'Live now · Period 2 – Primary (online) · Period 3 in ')+'<bdi>'+f(LIVE.p3-now)+'</bdi>'}
+else if(now<LIVE.end){cls='on';txt=ar?'مباشر الآن · الحصة الثالثة – المتوسطة (حضوري)':'Live now · Period 3 – Intermediate (in person)'}
+else{cls='done';txt=ar?'اكتملت زيارة الحصص – شكراً لكم':'Lesson visits completed – thank you'}
+document.querySelectorAll('[data-live]').forEach(el=>{el.className='live '+cls;el.innerHTML='<span class="dot"></span><span>'+txt+'</span>'})}
+setInterval(liveTick,1000);setTimeout(liveTick,50);
 </script>
 </body></html>
